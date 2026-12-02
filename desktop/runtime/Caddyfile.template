@@ -1,0 +1,14 @@
+{
+    admin off
+    auto_https off
+}
+http://127.0.0.1:{$PFCONNECT_HTTP_PORT} {
+    bind 127.0.0.1
+    root * "{$PFCONNECT_PUBLIC_PATH}"
+    php_fastcgi 127.0.0.1:{$PFCONNECT_FCGI_PORT}
+    file_server
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+    }
+}

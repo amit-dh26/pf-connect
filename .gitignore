@@ -1,0 +1,10 @@
+/desktop/node_modules/
+/desktop/dist/
+/desktop/runtime/php/
+/desktop/runtime/mysql/
+/desktop/runtime/caddy/
+/desktop/runtime/prerequisites/
+/.tools/
+/.local/
+/releases/
+*.log

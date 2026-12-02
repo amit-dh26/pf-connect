@@ -1,0 +1,31 @@
+{
+  "name": "pfconnect-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline Windows desktop shell for PFConnect",
+  "author": "PFConnect",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "check": "node --check src/main.cjs && node --check src/runtime.cjs",
+    "dist:win": "node scripts/check-release.cjs && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "in.pfconnect.desktop",
+    "productName": "PFConnect",
+    "asar": true,
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "extraResources": [
+      { "from": "runtime", "to": "runtime", "filter": ["**/*"] },
+      { "from": "../app", "to": "app", "filter": ["**/*", "!.env*", "!node_modules/**/*", "!tests/**/*", "!storage/**/*", "!bootstrap/cache/*.php", "!vendor/laravel/boost/**/*", "!AGENTS.md", "!CLAUDE.md"] }
+    ],
+    "win": { "target": ["nsis"] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "deleteAppDataOnUninstall": false }
+  }
+}
